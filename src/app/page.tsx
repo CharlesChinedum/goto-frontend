@@ -96,7 +96,7 @@ export default function Home() {
         {/* Hero */}
         <section className="pt-24 pb-20 text-center">
           <div className="inline-flex items-center gap-2 bg-accent/10 text-accent text-sm font-medium px-4 py-1.5 rounded-full mb-6">
-            <span>v1.0</span>
+            <span>v1.2.1</span>
             <span className="text-accent/50">·</span>
             <span>Cross-Platform · Built with Go</span>
           </div>
@@ -203,7 +203,7 @@ export default function Home() {
               <p className="text-muted mb-4 text-sm">
                 Grab the latest binary for your platform from the {""}
                 <Link
-                  href="https://github.com/CharlesChinedum/goto-cli/releases/tag/v1.1.0"
+                  href="https://github.com/CharlesChinedum/goto-cli/releases/latest"
                   target="_blank"
                   className="text-accent-light hover:text-accent"
                 >releases page.</Link>{" "}
@@ -213,13 +213,31 @@ export default function Home() {
                 <div>
                   <p className="text-muted mb-3 text-sm font-medium">Mac & Linux</p>
                   <CodeBlock>
-                    <span className="text-code-comment"># Download the binary for your platform from the releases page</span>
+                    <span className="text-code-comment"># macOS Apple Silicon (use gotocli-mac-intel on an Intel Mac)</span>
                     {"\n"}
                     <span className="text-code-green">$</span>{" "}
-                    {"chmod +x gotocli"}
+                    {"chmod +x gotocli-mac-arm"}
                     {"\n"}
                     <span className="text-code-green">$</span>{" "}
-                    {"sudo mv gotocli /usr/local/bin/"}
+                    {"xattr -d com.apple.quarantine gotocli-mac-arm"}
+                    {"  "}
+                    <span className="text-code-comment"># unsigned binary; clears the Gatekeeper prompt</span>
+                    {"\n"}
+                    <span className="text-code-green">$</span>{" "}
+                    {"sudo mv gotocli-mac-arm /usr/local/bin/gotocli"}
+                    {"\n\n"}
+                    <span className="text-code-comment"># Linux</span>
+                    {"\n"}
+                    <span className="text-code-green">$</span>{" "}
+                    {"chmod +x gotocli-linux"}
+                    {"\n"}
+                    <span className="text-code-green">$</span>{" "}
+                    {"sudo mv gotocli-linux /usr/local/bin/gotocli"}
+                    {"\n\n"}
+                    <span className="text-code-comment"># Check the install</span>
+                    {"\n"}
+                    <span className="text-code-green">$</span>{" "}
+                    {"gotocli --version"}
                   </CodeBlock>
                 </div>
                 <div>
@@ -228,6 +246,10 @@ export default function Home() {
                     <span className="text-code-comment"># Download gotocli.exe from the releases page</span>
                     {"\n"}
                     {"Move gotocli.exe to C:\\Program Files\\gotocli\\"}
+                    {"\n\n"}
+                    <span className="text-code-comment"># Check the install</span>
+                    {"\n"}
+                    {"& \"C:\\Program Files\\gotocli\\gotocli.exe\" --version"}
                   </CodeBlock>
                 </div>
               </div>
@@ -385,7 +407,7 @@ export default function Home() {
               description="Display all saved directory bookmarks and their paths."
               usage="goto list"
               example="goto list"
-              output={"  projects -> /home/user/projects\n  docs -> /home/user/Documents"}
+              output={"  docs -> /home/user/Documents\n  projects -> /home/user/projects"}
             />
             <CommandCard
               command="remove"

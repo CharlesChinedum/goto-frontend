@@ -347,6 +347,37 @@ export default function Home() {
             </div>
 
             <div>
+              <h3 className="font-semibold mb-3">fish — save as <code className="bg-accent/10 text-accent text-sm px-1.5 py-0.5 rounded">~/.config/fish/functions/goto.fish</code></h3>
+              <p className="text-muted mb-3 text-sm">
+                fish loads the function from that file automatically. It runs{" "}
+                <code className="text-accent">gotocli</code> from your PATH; if you installed it
+                somewhere else, set <code className="text-accent">GOTOCLI_BIN</code> to its full path.
+              </p>
+              <CodeBlock>
+                <span className="text-code-blue">function</span>
+                {" goto\n"}
+                {"    set -l bin gotocli\n"}
+                {"    set -q GOTOCLI_BIN; and set bin $GOTOCLI_BIN\n"}
+                {"\n"}
+                {"    if test \"$argv[1]\" = jump\n"}
+                {"        set -l target ($bin goto jump $argv[2] 2>/dev/null)\n"}
+                {"        if test -z \"$target\"\n"}
+                {"            echo \"No directory found for '$argv[2]'\"\n"}
+                {"        else\n"}
+                {"            cd $target\n"}
+                {"        end\n"}
+                {"    else\n"}
+                {"        $bin goto $argv\n"}
+                {"    end\n"}
+                {"end"}
+                {"\n\n"}
+                <span className="text-code-comment"># Optional: only if gotocli isn&apos;t on your PATH</span>
+                {"\n"}
+                <span className="text-code-green">$</span> {"set -Ux GOTOCLI_BIN ~/.local/bin/gotocli"}
+              </CodeBlock>
+            </div>
+
+            <div>
               <h3 className="font-semibold mb-3">Windows — add to PowerShell <code className="bg-accent/10 text-accent text-sm px-1.5 py-0.5 rounded">$PROFILE</code></h3>
               <CodeBlock>
                 <span className="text-code-blue">function</span>
